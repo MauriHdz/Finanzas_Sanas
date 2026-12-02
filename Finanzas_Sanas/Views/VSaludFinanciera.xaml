@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Finanzas_Sanas.ViewModels"
+             xmlns:models="clr-namespace:Finanzas_Sanas.Models"
+             x:Class="Finanzas_Sanas.Views.VSaludFinanciera"
+             x:DataType="vm:SaludFinanciera"
+             Title="Salud Financiera"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F6F7">
+
+    <ContentPage.BindingContext>
+        <vm:SaludFinanciera />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid Grid.Row="0"
+              BackgroundColor="#354A5F"
+              Padding="16,12"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="12">
+            <Button Grid.Column="0"
+                    Text="← Inicio"
+                    Command="{Binding VolverCommand}"
+                    BackgroundColor="Transparent"
+                    BorderColor="#89919A"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="34"
+                    Padding="12,0" />
+
+            <Label Grid.Column="1"
+                   Text="Salud Financiera"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center"
+                   HorizontalOptions="End" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="16">
+
+                <Border BackgroundColor="White"
+                        Stroke="#D9D9D9"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="12">
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Deuda Total Registrada"
+                                       TextColor="#556B82"
+                                       FontSize="12" />
+                                <Label Text="{Binding DeudaTotal, StringFormat='{0:C}'}"
+                                       TextColor="#AA0808"
+                                       FontSize="28"
+                                       FontAttributes="Bold" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="2">
+                                <Label Text="Excedente Mensual"
+                                       TextColor="#556B82"
+                                       FontSize="12"
+                                       HorizontalTextAlignment="End" />
+                                <Label Text="{Binding ExcedenteMensual, StringFormat='{0:C}'}"
+                                       TextColor="#256F3A"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="6" IsVisible="{Binding EstaSimulando}">
+                            <BoxView HeightRequest="1" Color="#EAECEE" />
+                            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                                <Label Text="Simulando escenarios en segundo plano..."
+                                       TextColor="#556B82"
+                                       FontSize="12"
+                                       VerticalOptions="Center" />
+                                <Button Grid.Column="1"
+                                        Text="Cancelar"
+                                        Command="{Binding CancelarSimulacionCommand}"
+                                        BackgroundColor="#FFEAF0"
+                                        BorderColor="#AA0808"
+                                        BorderWidth="1"
+                                        TextColor="#AA0808"
+                                        FontSize="11"
+                                        FontAttributes="Bold"
+                                        HeightRequest="28"
+                                        Padding="10,0"
+                                        CornerRadius="6" />
+                            </Grid>
+                            <ProgressBar Progress="{Binding ProgresoSimulacion}" ProgressColor="#0070F2" />
+                        </VerticalStackLayout>
+
+                        <BoxView HeightRequest="1" Color="#EAECEE" />
+
+                        <Border BackgroundColor="#F5F6F7"
+                                Stroke="#BCC3CA"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Diagnóstico"
+                                       TextColor="#556B82"
+                                       FontSize="11"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding DiagnosticoSalud}"
+                                       TextColor="#1D2D3E"
+                                       FontSize="13" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border BackgroundColor="#EBF5FE"
+                                Stroke="#0070F2"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Estrategia Recomendada para Liquidar"
+                                       TextColor="#0070F2"
+                                       FontSize="11"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding EstrategiaRecomendada}"
+                                       TextColor="#1D2D3E"
+                                       FontSize="13"
+                                       FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border Grid.Column="0"
+                            BackgroundColor="White"
+                            Stroke="#D9D9D9"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Método Avalancha"
+                                   FontAttributes="Bold"
+                                   TextColor="#1D2D3E"
+                                   FontSize="13" />
+                            <Label Text="Mayor interés primero"
+                                   TextColor="#556B82"
+                                   FontSize="11" />
+                            <Label Text="{Binding DetalleAvalancha}"
+                                   TextColor="#0070F2"
+                                   FontAttributes="Bold"
+                                   FontSize="12"
+                                   Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            Stroke="#D9D9D9"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Bola de Nieve"
+                                   FontAttributes="Bold"
+                                   TextColor="#1D2D3E"
+                                   FontSize="13" />
+                            <Label Text="Menor saldo primero"
+                                   TextColor="#556B82"
+                                   FontSize="11" />
+                            <Label Text="{Binding DetalleBolaNieve}"
+                                   TextColor="#0070F2"
+                                   FontAttributes="Bold"
+                                   FontSize="12"
+                                   Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Border BackgroundColor="White"
+                        Stroke="#D9D9D9"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Registrar nueva deuda o tarjeta"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="#1D2D3E" />
+
+                        <BoxView HeightRequest="1" Color="#EAECEE" />
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Acreedor" FontSize="12" TextColor="#556B82" />
+                            <Border Stroke="#89919A" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="White" Padding="12,0">
+                                <Entry Text="{Binding Acreedor}"
+                                       Placeholder="Ej. Tarjeta Azul, Préstamo"
+                                       PlaceholderColor="#89919A"
+                                       FontSize="14"
+                                       TextColor="#1D2D3E" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Saldo total ($)" FontSize="12" TextColor="#556B82" />
+                                <Border Stroke="#89919A" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="White" Padding="12,0">
+                                    <Entry Text="{Binding SaldoPendienteTexto}"
+                                           Placeholder="0.00"
+                                           PlaceholderColor="#89919A"
+                                           Keyboard="Numeric"
+                                           FontSize="14"
+                                           TextColor="#1D2D3E" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Tasa anual (%)" FontSize="12" TextColor="#556B82" />
+                                <Border Stroke="#89919A" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="White" Padding="12,0">
+                                    <Entry Text="{Binding TasaInteresTexto}"
+                                           Placeholder="0.0"
+                                           PlaceholderColor="#89919A"
+                                           Keyboard="Numeric"
+                                           FontSize="14"
+                                           TextColor="#1D2D3E" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Pago mínimo mensual ($)" FontSize="12" TextColor="#556B82" />
+                            <Border Stroke="#89919A" StrokeThickness="1" StrokeShape="RoundRectangle 8" BackgroundColor="White" Padding="12,0">
+                                <Entry Text="{Binding PagoMinimoTexto}"
+                                       Placeholder="0.00"
+                                       PlaceholderColor="#89919A"
+                                       Keyboard="Numeric"
+                                       FontSize="14"
+                                       TextColor="#1D2D3E" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Label Text="{Binding MensajeError}"
+                               TextColor="#AA0808"
+                               FontSize="12" />
+
+                        <Button Text="Agregar y Recalcular Plan"
+                                Command="{Binding AgregarDeudaCommand}"
+                                BackgroundColor="#0070F2"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                CornerRadius="8"
+                                HeightRequest="42" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Spacing="10" Margin="0,4,0,0">
+                    <Label Text="Tus deudas activas (toca para liquidar)"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#1D2D3E" />
+
+                    <CollectionView ItemsSource="{Binding Deudas}" SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Border BackgroundColor="White"
+                                    Stroke="#D9D9D9"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="24">
+                                <Label Text="No tienes deudas registradas. Agrega una arriba para simular tu plan de liquidación."
+                                       TextColor="#556B82"
+                                       FontSize="13"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Deuda">
+                                <Border BackgroundColor="White"
+                                        Stroke="#D9D9D9"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 8"
+                                        Padding="14,12"
+                                        Margin="0,0,0,8">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SaludFinanciera}}, Path=EliminarDeudaCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+                                        <Label Grid.Row="0" Grid.Column="0"
+                                               Text="{Binding Acreedor}"
+                                               FontAttributes="Bold"
+                                               FontSize="15"
+                                               TextColor="#1D2D3E" />
+                                        <Label Grid.Row="0" Grid.Column="1"
+                                               Text="{Binding SaldoPendiente, StringFormat='{0:C}'}"
+                                               FontAttributes="Bold"
+                                               FontSize="15"
+                                               TextColor="#AA0808"
+                                               HorizontalTextAlignment="End" />
+                                        <Label Grid.Row="1" Grid.Column="0"
+                                               FontSize="12"
+                                               TextColor="#556B82">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}Titular: {0} • Tasa: {1}%">
+                                                    <Binding Path="Usuario.Nombre" />
+                                                    <Binding Path="TasaInteresAnual" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                        <Label Grid.Row="1" Grid.Column="1"
+                                               Text="{Binding PagoMinimoMensual, StringFormat='Mín: {0:C}/mes'}"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               TextColor="#256F3A"
+                                               HorizontalTextAlignment="End" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

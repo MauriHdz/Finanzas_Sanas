@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Finanzas_Sanas.ViewModels"
+             x:Class="Finanzas_Sanas.Views.VRegistro"
+             x:DataType="vm:Registro"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5F6F7">
+
+    <ContentPage.BindingContext>
+        <vm:Registro />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid Grid.Row="0"
+              BackgroundColor="#354A5F"
+              Padding="16,12"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="12">
+            <Button Grid.Column="0"
+                    Text="← Volver"
+                    Command="{Binding VolverCommand}"
+                    BackgroundColor="Transparent"
+                    BorderColor="#89919A"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="13"
+                    FontFamily="RalewayBold"
+                    CornerRadius="8"
+                    HeightRequest="34"
+                    Padding="12,0" />
+
+            <Label Grid.Column="1"
+                   Text="Registro de Usuario"
+                   FontSize="16"
+                   FontFamily="RalewayBold"
+                   TextColor="White"
+                   VerticalOptions="Center"
+                   HorizontalOptions="End" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20"
+                                 Spacing="16"
+                                 VerticalOptions="Center">
+
+                <Border BackgroundColor="White"
+                        Stroke="#D9D9D9"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="20">
+                    <VerticalStackLayout Spacing="16">
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Crea tu cuenta"
+                                   FontSize="24"
+                                   FontFamily="RalewayBold"
+                                   TextColor="#1D2D3E" />
+
+                            <Label Text="Completa tus datos para comenzar"
+                                   FontSize="13"
+                                   FontFamily="RalewayRegular"
+                                   TextColor="#556B82" />
+                        </VerticalStackLayout>
+
+                        <BoxView HeightRequest="1" Color="#EAECEE" />
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Nombre completo"
+                                   FontSize="13"
+                                   FontFamily="RalewaySemiBold"
+                                   TextColor="#556B82" />
+
+                            <Border Stroke="#89919A"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 8"
+                                    BackgroundColor="White"
+                                    Padding="12,0">
+                                <Entry Text="{Binding Nombre}"
+                                       Placeholder="Ej. Mauricio Hernández"
+                                       PlaceholderColor="#89919A"
+                                       FontSize="14"
+                                       FontFamily="RalewayRegular"
+                                       TextColor="#1D2D3E" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Correo electrónico"
+                                   FontSize="13"
+                                   FontFamily="RalewaySemiBold"
+                                   TextColor="#556B82" />
+
+                            <Border Stroke="#89919A"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 8"
+                                    BackgroundColor="White"
+                                    Padding="12,0">
+                                <Entry Text="{Binding Correo}"
+                                       Placeholder="usuario@ejemplo.com"
+                                       PlaceholderColor="#89919A"
+                                       Keyboard="Email"
+                                       FontSize="14"
+                                       FontFamily="RalewayRegular"
+                                       TextColor="#1D2D3E" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Contraseña"
+                                   FontSize="13"
+                                   FontFamily="RalewaySemiBold"
+                                   TextColor="#556B82" />
+
+                            <Border Stroke="#89919A"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 8"
+                                    BackgroundColor="White"
+                                    Padding="12,0">
+                                <Entry Text="{Binding Contrasena}"
+                                       Placeholder="Mínimo 8 caracteres"
+                                       PlaceholderColor="#89919A"
+                                       IsPassword="True"
+                                       FontSize="14"
+                                       FontFamily="RalewayRegular"
+                                       TextColor="#1D2D3E" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Label Text="{Binding MensajeError}"
+                               FontFamily="RalewayMedium"
+                               TextColor="#AA0808"
+                               FontSize="13"
+                               HorizontalTextAlignment="Center" />
+
+                        <ActivityIndicator IsRunning="{Binding EstaCargando}"
+                                           IsVisible="{Binding EstaCargando}"
+                                           Color="#0070F2" />
+
+                        <Button Text="Registrarme"
+                                Command="{Binding RegistrarUsuarioCommand}"
+                                BackgroundColor="#0070F2"
+                                TextColor="White"
+                                FontFamily="RalewayBold"
+                                FontSize="14"
+                                CornerRadius="8"
+                                HeightRequest="44" />
+
+                        <Button Text="¿Ya tienes cuenta? Volver al Login"
+                                Command="{Binding VolverCommand}"
+                                BackgroundColor="Transparent"
+                                TextColor="#0070F2"
+                                FontFamily="RalewayBold"
+                                FontSize="13"
+                                HeightRequest="36"
+                                Padding="0" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
